@@ -1,5 +1,8 @@
 
+import re
+
 from config.settings import BASE_URL
+from pages.overlays import dismiss_overlays
 from playwright.sync_api import expect
 
 
@@ -176,12 +179,16 @@ class ShopPage:
         )
 
         expect(continue_link).to_be_visible(timeout=10000)
+        dismiss_overlays(self.page)
         continue_link.click()
 
+        # The site can append a fragment such as #google_vignette to the URL,
+        # so allow an optional fragment instead of an exact match.
         self.page.wait_for_url(
-            f"{BASE_URL}/",
+            re.compile(rf"^{re.escape(BASE_URL)}/?(#.*)?$"),
             timeout=15000
         )
+
     def verify_product_quantity(self, product_name, expected_quantity):
         row = self.cart_rows().filter(has_text=product_name)
         quantity = row.locator(".cart_quantity button")

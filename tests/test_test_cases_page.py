@@ -1,6 +1,7 @@
 import pytest
 
 from config.settings import BASE_URL
+from pages.overlays import dismiss_overlays
 from playwright.sync_api import expect
 
 
@@ -8,6 +9,7 @@ from playwright.sync_api import expect
 @pytest.mark.flaky(reruns=2, reruns_delay=3)
 def test_test_cases_page(page):
     page.goto(BASE_URL)
+    dismiss_overlays(page)
 
     page.get_by_role(
         "link", name="Test Cases", exact=True
