@@ -153,7 +153,11 @@ Both runs were headless, on Windows 11, Python 3.13, on December 22, 2026.
 
 The XPASS belongs to the external website availability test. It is kept in the report for visibility.
 
-These are two runs, not a guarantee. A run can fail when the external site is down, as run 1 did.
+These are two local runs, not a guarantee. A run can fail when the external site is down, as run 1 did.
+
+### CI
+
+The GitHub Actions run [#15](https://github.com/vinaykumarhm07-ux/Instance-of-Automation/actions/runs/51109466906) on commit `2f07cab` passed (success, December 22, 2026). Earlier CI runs failed because the live site returned blank, "queue full" or ad-overlay pages to GitHub's runners. Failed runs should be checked against the uploaded `ui-test-report` artifact (see `reports/failures/`) before debugging the code.
 
 ## Known Limitation
 
