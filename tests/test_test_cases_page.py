@@ -1,7 +1,11 @@
+import pytest
+
 from config.settings import BASE_URL
 from playwright.sync_api import expect
 
 
+# An ad overlay on the live site can swallow the click; retry the whole test.
+@pytest.mark.flaky(reruns=2, reruns_delay=3)
 def test_test_cases_page(page):
     page.goto(BASE_URL)
 
