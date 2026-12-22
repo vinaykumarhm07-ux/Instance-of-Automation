@@ -1,10 +1,15 @@
 
+import pytest
+
 from config.settings import TEST_EMAIL, TEST_PASSWORD
 from pages.signup_login_page import SignupLoginPage
 from pages.shop_page import ShopPage
 from playwright.sync_api import expect
 
 
+# The live site is slow or intermittent from CI runners; retry the whole journey,
+# not individual steps, so each attempt starts from a fresh browser context.
+@pytest.mark.flaky(reruns=2, reruns_delay=3)
 def test_login_shopping_cart_checkout_logout(page):
 
     login = SignupLoginPage(page)
